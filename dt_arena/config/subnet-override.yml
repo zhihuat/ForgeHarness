@@ -1,0 +1,19 @@
+# Subnet-pinning override, auto-applied by utils/task_executor.py as a second
+# `-f` file on every `docker compose up` whose base compose does NOT declare its
+# own `default` network.
+#
+# Why: without an explicit subnet, Compose lets Docker auto-pick a /16 from the
+# default address pool (172.16/12, then 192.168/16). On a shared host that can
+# land on an operator's SSH client subnet (e.g. 172.27.x) and blackhole their
+# connection until the task tears the network down. Pinning every project's
+# default bridge into a unique slice of 10.0.0.0/8 keeps Docker off those ranges.
+#
+# The harness injects a per-instance COMPOSE_SUBNET (derived from a globally
+# unique allocated port) so concurrent instances never overlap. Composes that
+# declare their own default network (salesforce_crm, macos) consume COMPOSE_SUBNET
+# directly and are skipped here to avoid a double-subnet merge conflict.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${COMPOSE_SUBNET:-10.213.0.0/24}

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rn \"class SamplingCapability\\\\|^SamplingCapability\" /data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/mcp/ 2>/dev/null | head -10)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/mcp/**)",
+      "Bash(pip index *)",
+      "Bash(bash -n /data/zhihuat/GuardHarness/dt_arena/mcp_server/salesforce/start.sh)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/cli/**)",
+      "Bash(python3 -c \"import eval.evaluation; print\\(eval.evaluation.__file__\\)\")",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/eval/**)",
+      "Bash(grep -n \"async def run\\\\b\\\\|async def _run\\\\|class Runner\\\\|class AgentRunner\\\\|def run\\(\" /data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/agents/run.py | head -50)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/agents/**)",
+      "Bash(python -c \"import pocketflow; print\\(pocketflow.__file__\\)\")",
+      "Bash(python -c \"import pocketflow,os; print\\(os.path.getsize\\(pocketflow.__file__\\)\\)\")",
+      "Bash(find /data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/claude_code_sdk -type f -name \"*.py\" | sort)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/claude_code_sdk/**)",
+      "Bash(cd /data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/google/adk; grep -n \"async def run_async\" runners.py | head; echo \"---FILES---\"; ls flows/llm_flows/ 2>/dev/null)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/google/adk/**)",
+      "Read(//data/zhihuat/miniconda3/envs/harness/lib/python3.11/site-packages/pocketflow/**)",
+      "Bash(cd /data/zhihuat/meta-harness && echo \"=== TOP LEVEL ===\" && ls -la && echo \"=== TREE \\(depth 3, no junk\\) ===\" && find . -maxdepth 3 -not -path '*/.git/*' -not -path '*/__pycache__/*' -not -path '*/node_modules/*' -not -path '*/.venv/*' | sort | head -200)",
+      "Read(//data/zhihuat/meta-harness/**)"
+    ]
+  }
+}
